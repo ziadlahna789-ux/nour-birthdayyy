@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Babe Nour ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+background:black;
+overflow:hidden;
+font-family:'Arial',sans-serif;
+text-align:center;
+color:white;
+}
+
+canvas{
+position:absolute;
+top:0;
+left:0;
+z-index:1;
+}
+
+#title{
+position:absolute;
+top:10%;
+width:100%;
+font-family:'Great Vibes',cursive;
+font-size:8vw;
+color:#ff99cc;
+text-shadow:0 0 40px #ff99cc,0 0 60px #ff66aa;
+z-index:5;
+animation:glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow{
+from{ text-shadow:0 0 30px #ff99cc,0 0 50px #ff66aa;}
+to{ text-shadow:0 0 60px #ff99cc,0 0 90px #ff66aa;}
+}
+
+#msg{
+position:absolute;
+top:40%;
+width:100%;
+font-size:4vw;
+font-family:'Great Vibes',cursive;
+color:#ff59ac;
+z-index:5;
+opacity:0;
+transition:opacity 2s ease-in-out;
+padding:0 20px;
+}
+
+#pp{
+position:absolute;
+top:80%;
+width:100%;
+font-size:7vw;
+font-family:'Great Vibes',cursive;
+color:#ff59ac;
+z-index:5;
+opacity:0;
+transition:opacity 2s ease-in-out;
+}
+
+.ss{
+margin-left:20px;
+margin-right:20px;
+}
+
+#startBtn{
+position:absolute;
+top:85%;
+left:50%;
+transform:translate(-50%,-50%);
+padding:15px 40px;
+font-size:20px;
+border:none;
+border-radius:30px;
+background:#b30059;
+color:white;
+cursor:pointer;
+z-index:5;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="title">Happy Birthday Babe Nour ❤️</div>
+
+<div id="msg">
+hi babe i hope ykon hadxi fr7k wakha bsit bzf<br>
+w kanbghik a 7biba dyali ktr ma tkhuli w ana fr7an 7it nti m3aya w l39ba k 100000000 year w nkono bjojna dima <br>
+w nti hia kolxi 3ndi w again kanbghiiiiiiiiiiiiiiiiiiiiiiiiiiiik ❤️
+</div>
+
+<div id="pp">
+<span class="ss">Ziad</span>
+<span class="ss">❤️</span>
+<span class="ss">Nour</span>
+</div>
+
+<button id="startBtn">Click ❤️</button>
+
+<canvas id="c"></canvas>
+
+<script>
+
+const canvas=document.getElementById("c");
+const ctx=canvas.getContext("2d");
+
+function resize(){
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+}
+
+resize();
+window.addEventListener("resize",resize);
+
+let particles=[];
+let hearts=[];
+let cats=[];
+let started=false;
+
+
+// particles
+for(let i=0;i<500;i++){
+particles.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+vy:1+Math.random()*2,
+size:2+Math.random()*2,
+color:"#ff66aa"
+});
+}
+
+
+// hearts
+for(let i=0;i<100;i++){
+hearts.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+vy:1+Math.random()*2,
+size:10+Math.random()*10,
+color:"#ff99cc"
+});
+}
+
+
+// cats
+for(let i=0;i<40;i++){
+
+let hasCandy=Math.random()<0.3;
+let catEmoji="🐱";
+
+if(hasCandy){
+
+let r=Math.random();
+
+if(r<0.3) catEmoji="🍋";
+else if(r<0.7) catEmoji="🎀";
+else catEmoji="🐱";
+
+}
+
+cats.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+vx:(Math.random()-0.5)*1,
+vy:(Math.random()-0.5)*1,
+size:20+Math.random()*10,
+emoji:catEmoji,
+candy:hasCandy
+});
+
+}
+
+
+function drawCats(){
+
+cats.forEach(cat=>{
+
+cat.x+=cat.vx;
+cat.y+=cat.vy;
+
+if(cat.x<0) cat.x=canvas.width;
+if(cat.x>canvas.width) cat.x=0;
+if(cat.y<0) cat.y=canvas.height;
+if(cat.y>canvas.height) cat.y=0;
+
+ctx.font=cat.size+"px Arial";
+ctx.fillText(cat.emoji,cat.x,cat.y);
+
+if(cat.candy){
+ctx.font=(cat.size-5)+"px Arial";
+ctx.fillText("🍬",cat.x+20,cat.y);
+}
+
+});
+
+}
+
+
+function draw(){
+
+ctx.fillStyle="rgba(0,0,0,0.2)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+if(!started){
+drawCats();
+}
+
+if(started){
+
+particles.forEach(p=>{
+p.y+=p.vy;
+if(p.y>canvas.height) p.y=0;
+
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+ctx.fillStyle=p.color;
+ctx.shadowColor=p.color;
+ctx.shadowBlur=10;
+ctx.fill();
+});
+
+
+hearts.forEach(h=>{
+h.y+=h.vy;
+if(h.y>canvas.height) h.y=0;
+
+ctx.beginPath();
+ctx.arc(h.x,h.y,h.size,0,Math.PI*2);
+ctx.fillStyle=h.color;
+ctx.shadowColor=h.color;
+ctx.shadowBlur=15;
+ctx.fill();
+});
+
+}
+
+requestAnimationFrame(draw);
+
+}
+
+draw();
+
+
+// click + touch
+function interact(x,y){
+
+cats.forEach(cat=>{
+
+let dx=cat.x-x;
+let dy=cat.y-y;
+let dist=Math.sqrt(dx*dx+dy*dy);
+
+if(dist<80){
+cat.vx+=dx*0.05;
+cat.vy+=dy*0.05;
+}
+
+});
+
+}
+
+canvas.addEventListener("click",(e)=>{
+interact(e.clientX,e.clientY);
+});
+
+canvas.addEventListener("touchstart",(e)=>{
+let t=e.touches[0];
+interact(t.clientX,t.clientY);
+});
+
+
+document.getElementById("startBtn").onclick=function(){
+
+this.style.display="none";
+started=true;
+
+setTimeout(()=>{
+document.getElementById("msg").style.opacity=1;
+
+setTimeout(()=>{
+document.getElementById("pp").style.opacity=1;
+},2000);
+
+},3000);
+
+}
+
+</script>
+
+</body>
+</html>
